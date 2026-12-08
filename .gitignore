@@ -4,3 +4,7 @@
 /minimal-research-profile/
 /stills/*
 !/stills/bubble-hd6b050.jpg
+
+# Gallery: only the JPGs are used (Live Photo clips and HEIC originals stay local).
+/gallery/**/*.mov
+/gallery/**/*.HEIC

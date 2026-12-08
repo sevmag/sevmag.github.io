@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery · Severin Magel</title>
+  <meta name="description" content="Personal website of Severin Magel: research, publications and contact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <style>
+    :root {
+      --background: oklch(0.985 0.004 85);
+      --foreground: oklch(0.2 0.01 60);
+      --muted-foreground: oklch(0.52 0.01 60);
+      --accent: oklch(0.5 0.12 35);
+      --border: oklch(0.9 0.006 85);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: "Space Mono", ui-monospace, monospace;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    ul { list-style: none; }
+    .muted { color: var(--muted-foreground); }
+    .small { font-size: 0.875rem; }
+    strong { font-weight: 700; }
+    .link {
+      text-decoration: underline; text-underline-offset: 4px;
+      text-decoration-color: var(--border);
+      transition: color .2s, text-decoration-color .2s;
+    }
+    .link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .link.active { font-weight: 700; }
+
+    nav { position: fixed; right: 1.5rem; top: 1.5rem; z-index: 10; display: flex; gap: 1.5rem; font-size: 1.125rem; }
+    main { max-width: 42rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+    header { position: relative; width: 100%; padding: 12rem 0 1.5rem; overflow: hidden; }
+    header .inner { position: relative; max-width: 42rem; margin: 0 auto; padding: 0 1.5rem; }
+    /* Banner image: spans the full width; shifted vertically so the thick
+       diagonal track passes to the right of the name instead of through it. */
+    header img {
+      position: absolute; left: 0; top: calc(265px - 36.3vw);
+      width: 100%; height: auto; max-width: none;
+      opacity: 0.6; filter: grayscale(1);
+    }
+    /* Tablets: keep the image at a fixed size so it still covers the banner. */
+    @media (max-width: 760px) {
+      header img { width: 840px; left: -50px; top: -40px; }
+    }
+    /* Phones: pin the image's bottom edge to the banner and show a clean
+       patch of the lower-left area behind the name. */
+    @media (max-width: 620px) {
+      header img { width: 1100px; left: -175px; top: auto; bottom: 0; }
+    }
+    h1 { font-size: 2.25rem; font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; }
+    header p { margin-top: 0.5rem; }
+
+    section { margin-top: 4rem; }
+    section.bio { margin-top: 3.5rem; line-height: 1.625; }
+    section.bio p + p { margin-top: 1rem; }
+    h2 {
+      font-size: 0.75rem; font-weight: 400; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted-foreground);
+    }
+    section ul { margin-top: 1.5rem; }
+    .pubs li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; }
+    .pubs li + li { margin-top: 1.5rem; }
+    .pubs .year { font-variant-numeric: tabular-nums; }
+    .pubs .title { font-size: 1.125rem; line-height: 1.375; }
+    .repos li + li { margin-top: 1rem; }
+    .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    footer { margin-top: 6rem; }
+
+    section h3 { font-size: 1.125rem; font-weight: 400; margin-top: 2.5rem; }
+    section h2 + h3, section h2 + * + h3 { margin-top: 1.5rem; }
+    .collections { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2rem 1.5rem; margin-top: 1rem; }
+    .collections a { display: block; text-decoration: none; }
+    .collections img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity .2s; }
+    .collections a:hover img { opacity: 0.85; }
+    .collections a:hover .title { color: var(--accent); }
+    .collections .title { margin-top: 0.5rem; transition: color .2s; }
+
+    @media (min-width: 640px) {
+      main { padding-bottom: 7rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="cv.pdf">CV</a>
+    <a class="link active" href="gallery.html">Gallery</a>
+    <a class="link" href="misc.html">Misc</a>
+  </nav>
+
+  <header>
+    <img src="stills/bubble-hd6b050.jpg" alt="Bubble chamber photograph of particle tracks">
+    <div class="inner">
+      <h1>Severin Magel</h1>
+      <p class="muted">master's student · TUM | Harvard</p>
+    </div>
+  </header>
+ 
+  <main>
+
+    <section>
+      <h2>Gallery</h2>
+      <!-- Collections are grouped by year, newest first. Each collection has its own folder in gallery/
+           with the photos and an index.html (copy an existing one). -->
+
+      <h3>2026</h3>
+      <div class="collections">
+        <a href="gallery/samnaun-2026/index.html">
+          <img src="gallery/samnaun-2026/69c9bfea-9f71-4415-9e7c-46cff6ae8364.jpg" alt="A skier making turns in fresh snow below a rocky ridge" loading="lazy">
+          <p class="title">Samnaun</p>
+          <p class="small muted">February 2026 · 4 photos</p>
+        </a>
+      </div>
+
+      <h3>2025</h3>
+      <div class="collections">
+        <a href="gallery/austria-2025/index.html">
+          <img src="gallery/austria-2025/IMG_1349.JPG" alt="A turquoise reservoir below rugged peaks with snow patches" loading="lazy">
+          <p class="title">Austria</p>
+          <p class="small muted">July 2025 · 4 photos</p>
+        </a>
+      </div>
+
+      <h3>2024</h3>
+      <div class="collections">
+        <a href="gallery/dolomites-2024/index.html">
+          <img src="gallery/dolomites-2024/DSC08399.JPG" alt="Sun setting over a green alpine valley in the Dolomites" loading="lazy">
+          <p class="title">Dolomites</p>
+          <p class="small muted">August 2024 · 7 photos</p>
+        </a>
+        <a href="gallery/drachensee-2024/index.html">
+          <img src="gallery/drachensee-2024/IMG_4811.JPG" alt="The Drachensee, a deep blue lake below rocky peaks" loading="lazy">
+          <p class="title">Drachensee</p>
+          <p class="small muted">July 2024 · 5 photos</p>
+        </a>
+        <a href="gallery/karwendel-2024/index.html">
+          <img src="gallery/karwendel-2024/IMG_4158.JPG" alt="Yellow wildflowers on a green slope below grey limestone walls" loading="lazy">
+          <p class="title">Karwendel</p>
+          <p class="small muted">June 2024 · 3 photos</p>
+        </a>
+        <a href="gallery/bangkok-2024/index.html">
+          <img src="gallery/bangkok-2024/DSC07282-Enhanced-NR.JPG" alt="Wat Arun silhouetted against an orange sunset over the river" loading="lazy">
+          <p class="title">Bangkok</p>
+          <p class="small muted">February 2024 · 4 photos</p>
+        </a>
+        <a href="gallery/vietnam-2024/index.html">
+          <img src="gallery/vietnam-2024/IMG_6235.JPG" alt="Sunrise above a sea of clouds between mountain ridges" loading="lazy">
+          <p class="title">Vietnam</p>
+          <p class="small muted">February 2024 · 4 photos</p>
+        </a>
+        <a href="gallery/new-zealand-2024/index.html">
+          <img src="gallery/new-zealand-2024/IMG_4734.JPG" alt="Snow-covered peaks glowing pink at sunset above tall grass" loading="lazy">
+          <p class="title">New Zealand</p>
+          <p class="small muted">January 2024 · 8 photos</p>
+        </a>
+      </div>
+
+      <h3>2023</h3>
+      <div class="collections">
+        <a href="gallery/wilsons-promontory-2023/index.html">
+          <img src="gallery/wilsons-promontory-2023/IMG_5074.JPG" alt="Turquoise water and granite boulders in a sheltered bay" loading="lazy">
+          <p class="title">Wilsons Promontory</p>
+          <p class="small muted">December 2023 · 5 photos</p>
+        </a>
+        <a href="gallery/philippines-2023/index.html">
+          <img src="gallery/philippines-2023/IMG_0022.JPG" alt="Clear turquoise water over coral below limestone cliffs" loading="lazy">
+          <p class="title">Philippines</p>
+          <p class="small muted">November 2023 · 10 photos</p>
+        </a>
+        <a href="gallery/tasmania-2023/index.html">
+          <img src="gallery/tasmania-2023/IMG_0986.JPG" alt="A mountain glowing orange in evening light above a bay" loading="lazy">
+          <p class="title">Tasmania</p>
+          <p class="small muted">August 2023 · 5 photos</p>
+        </a>
+        <a href="gallery/gold-coast-2023/index.html">
+          <img src="gallery/gold-coast-2023/IMG_0403.JPG" alt="Pink clouds over the sea at sunset" loading="lazy">
+          <p class="title">Gold Coast</p>
+          <p class="small muted">August 2023 · 6 photos</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="small muted">
+      © 2026 Severin Magel<br>
+      Banner: <a class="link" href="https://commons.wikimedia.org/wiki/File:HD.6B.050_(10693770523).jpg">first neutrino observed in a hydrogen bubble chamber</a>, Argonne National Laboratory, 1970. U.S. Department of Energy, public domain.
+    </footer>
+  </main>
+</body>
+</html>
