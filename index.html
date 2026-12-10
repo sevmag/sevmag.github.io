@@ -64,6 +64,14 @@
     section { margin-top: 4rem; }
     section.bio { margin-top: 3.5rem; line-height: 1.625; }
     section.bio p + p { margin-top: 1rem; }
+    /* Bio: text on the left, portrait on the right; stacked on phones. */
+    section.bio { display: flex; gap: 2rem; align-items: flex-start; }
+    section.bio .text { flex: 1; }
+    section.bio img { flex: none; width: 10rem; height: auto; }
+    @media (max-width: 620px) {
+      section.bio { flex-direction: column-reverse; gap: 1.5rem; }
+      section.bio img { width: 8rem; }
+    }
     h2 {
       font-size: 0.75rem; font-weight: 400; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--muted-foreground);
@@ -101,9 +109,12 @@
   <main>
 
     <section class="bio">
+      <div class="text">
       <p>
         I am an AI researcher and a generally curious person, interested in most things quantitative, be that in my field of training (astro and particle physics), in my day-to-day area of machine learning, or in other areas like computational neuroscience, game theory and economics.
       </p>
+      </div>
+      <img src="portrait.jpg" alt="Portrait of Severin Magel" width="440" height="550">
     </section>
 
     <section>
